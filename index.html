@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="az" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta_title">SmartHire - AI Dəstəkli Rekrutinq Platforması</title>
+    <meta name="description" data-i18n="meta_description" content="İşəqəbul prosesinizi süni intellektlə avtomatlaşdırın. CV analizi, uyğunluq skorları və avtomatik bildirişlər ilə 10 qat sürətləndirin.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#EEF2FF',
+                            100: '#E0E7FF',
+                            200: '#C7D2FE',
+                            300: '#A5B4FC',
+                            400: '#818CF8',
+                            500: '#6366F1',
+                            600: '#4F46E5',
+                            700: '#4338CA',
+                            800: '#3730A3',
+                            900: '#312E81',
+                        },
+                        success: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            300: '#6EE7B7',
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065F46',
+                            900: '#064E3B',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        .glass-strong { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .gradient-text { background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 50%, #A855F7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-gradient { background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.05) 50%, rgba(168, 85, 247, 0.1) 100%); }
+        .dark .hero-gradient { background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(168, 85, 247, 0.15) 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); }
+        .dark .card-hover:hover { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color, rgba(99, 102, 241, 0.24)) 0%, transparent 62%);
+            filter: blur(20px);
+        }
+        .feature-card > * { position: relative; z-index: 1; }
+        .feature-card:hover::before { opacity: 1; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease-out; }
+        .accordion-content.open { max-height: 500px; }
+        .otp-input::-webkit-outer-spin-button, .otp-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .modal-overlay { opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.9) translateY(20px); opacity: 0; transition: all 0.3s ease; }
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); opacity: 1; }
+        .pricing-toggle-bg { transition: transform 0.3s ease; }
+        .input-focus-ring:focus { outline: none; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3); }
+        .pulse-dot { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center h-16 gap-4 xl:gap-6">
+
+                <!-- Logo (flex-shrink-0 so it never squeezes) -->
+                <a href="#" class="flex items-center gap-2 group flex-shrink-0">
+                    <svg class="w-5 h-5 text-indigo-500 transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.5 3.5L17 8l-3.5 1.5L12 13l-1.5-3.5L7 8l3.5-1.5z"/>
+                        <path d="M19 13l.8 1.8L21.6 15.6l-1.8.8L19 19l-.8-1.8L16.4 16.4l1.8-.8z"/>
+                        <path d="M5 17l.6 1.4L7 19l-1.4.6L5 21l-.6-1.4L3 19l1.4-.6z"/>
+                    </svg>
+                    <span class="text-xl font-bold tracking-tight text-indigo-500 dark:text-indigo-400">SmartHire</span>
+                </a>
+
+                <!-- Desktop Navigation (grows to fill space, truly centered) -->
+                <div class="hidden lg:flex flex-1 items-center justify-center gap-1">
+                    <a href="#about" class="relative px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 group whitespace-nowrap" data-i18n="nav_about">Haqqımızda
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
+                    </a>
+                    <a href="#features" class="relative px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 group whitespace-nowrap" data-i18n="nav_features">Xüsusiyyətlər
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
+                    </a>
+                    <a href="#pricing" class="relative px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 group whitespace-nowrap" data-i18n="nav_pricing">Qiymətləndirmə
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
+                    </a>
+                    <a href="#faq" class="relative px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 group whitespace-nowrap" data-i18n="nav_faq">Suallar
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
+                    </a>
+                    <a href="#contact" class="relative px-3 py-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 group whitespace-nowrap" data-i18n="nav_contact">Əlaqə
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-indigo-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>
+                    </a>
+                </div>
+
+                <!-- Right Actions (flex-shrink-0 so it never wraps) -->
+                <div class="flex items-center gap-2 flex-shrink-0 ml-auto">
+
+                    <!-- Language Selector (desktop only) -->
+                    <div class="relative hidden lg:block">
+                        <button id="langDropdownBtn" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 text-sm font-medium whitespace-nowrap">
+                            <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.78 3.88 10.47 2.88 9 2.5"/>
+                            </svg>
+                            <span id="currentLang">AZ</span>
+                            <svg class="w-3 h-3 opacity-60 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="langDropdown" class="absolute right-0 mt-2 w-36 bg-white dark:bg-slate-800 rounded-xl shadow-lg shadow-slate-200/60 dark:shadow-slate-900/60 border border-slate-200 dark:border-slate-700 opacity-0 invisible transition-all duration-200 transform translate-y-2 z-50">
+                            <button data-lang="az" class="w-full px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-t-xl transition-colors duration-200">Azərbaycan</button>
+                            <button data-lang="en" class="w-full px-4 py-2.5 text-left text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 rounded-b-xl transition-colors duration-200">English</button>
+                        </div>
+                    </div>
+
+                    <!-- Dark Mode Toggle -->
+                    <button id="themeToggle" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-600 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 flex-shrink-0">
+                        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <!-- Auth Buttons (desktop only) -->
+                    <div class="hidden lg:flex items-center gap-1.5">
+                        <button onclick="openModal('login')" class="px-3.5 py-1.5 text-sm font-medium text-slate-700 dark:text-white bg-transparent rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 whitespace-nowrap" data-i18n="nav_login">Daxil Ol</button>
+                        <button onclick="openModal('register')" class="px-3.5 py-1.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm hover:shadow-md hover:scale-[1.03] transition-all duration-200 whitespace-nowrap" data-i18n="nav_register">Qeydiyyat</button>
+                    </div>
+
+                    <!-- Mobile / Tablet Menu Button (shown below lg) -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all duration-200 flex-shrink-0">
+                        <svg id="menuIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="closeIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet Menu (shown below lg) -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200/50 dark:border-slate-800/50">
+            <div class="px-4 py-4 space-y-1">
+                <a href="#features" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-all duration-200" data-i18n="nav_features">Xüsusiyyətlər</a>
+                <a href="#pricing" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-all duration-200" data-i18n="nav_pricing">Qiymətləndirmə</a>
+                <a href="#about" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-all duration-200" data-i18n="nav_about">Haqqımızda</a>
+                <a href="#faq" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-all duration-200" data-i18n="nav_faq">Suallar</a>
+                <a href="#contact" class="flex items-center px-3 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 rounded-lg transition-all duration-200" data-i18n="nav_contact">Əlaqə</a>
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-200 dark:border-slate-700">
+                    <button onclick="openModal('login')" class="flex-1 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200" data-i18n="nav_login">Daxil Ol</button>
+                    <button onclick="openModal('register')" class="flex-1 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-all duration-200" data-i18n="nav_register">Qeydiyyat</button>
+                </div>
+                <div class="flex items-center gap-2 pt-2">
+                    <button data-lang="az" class="flex-1 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg hover:border-indigo-300 hover:text-indigo-600 transition-all duration-200">AZ</button>
+                    <button data-lang="en" class="flex-1 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg hover:border-indigo-300 hover:text-indigo-600 transition-all duration-200">EN</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-20 lg:pt-24 hero-gradient overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-500/10 dark:bg-primary-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-success-500/10 dark:bg-success-500/20 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center px-4 py-2 bg-primary-50 dark:bg-primary-900/30 rounded-full text-primary-600 dark:text-primary-400 text-sm font-medium mb-6">
+                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                        <span data-i18n="hero_badge">AI ilə gücləndirilmiş</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        <span data-i18n="hero_title_1">İşəqəbul prosesinizi</span>
+                        <br>
+                        <span class="gradient-text" data-i18n="hero_title_2">Süni İntellektlə</span>
+                        <br>
+                        <span data-i18n="hero_title_3">10 qat sürətləndirin</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto lg:mx-0" data-i18n="hero_description">
+                        SmartHire ilə CV-ləri avtomatik analiz edin, namizədləri intellektli uyğunluq skorları ilə sıralayın və bildirişləri avtomatlaşdırın. HR komandanızın vaxtını 80% qənaət edin.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button onclick="openModal('register')" class="w-full sm:w-auto px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white text-lg font-semibold rounded-xl shadow-xl shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-200 hover:-translate-y-0.5">
+                            <span data-i18n="hero_cta_primary">Pulsuz Sına</span>
+                            <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                        <button class="w-full sm:w-auto px-8 py-4 border-2 border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-lg font-semibold rounded-xl hover:border-primary-500 hover:text-primary-500 dark:hover:border-primary-400 dark:hover:text-primary-400 transition-all duration-200">
+                            <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span data-i18n="hero_cta_secondary">Demoya Bax</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700">
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-4" data-i18n="hero_trust">500+ şirkət etibar edir</p>
+                        <div class="flex items-center justify-center lg:justify-start space-x-8 opacity-60">
+                            <span class="text-xl font-bold text-slate-400 dark:text-slate-500">AZERSU</span>
+                            <span class="text-xl font-bold text-slate-400 dark:text-slate-500">PASHA</span>
+                            <span class="text-xl font-bold text-slate-400 dark:text-slate-500">SOCAR</span>
+                            <span class="text-xl font-bold text-slate-400 dark:text-slate-500">azercell</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right - Dashboard Mockup -->
+                <div class="relative float-animation">
+                    <div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                        <!-- Mock Header -->
+                        <div class="bg-slate-100 dark:bg-slate-700 px-4 py-3 flex items-center space-x-2">
+                            <div class="flex space-x-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <div class="flex-1 text-center">
+                                <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">SmartHire Dashboard</span>
+                            </div>
+                        </div>
+
+                        <!-- Mock Content -->
+                        <div class="p-4 sm:p-6">
+                            <!-- Stats -->
+                            <div class="grid grid-cols-3 gap-3 mb-4">
+                                <div class="bg-primary-50 dark:bg-primary-900/30 rounded-lg p-3 text-center">
+                                    <div class="text-2xl font-bold text-primary-600 dark:text-primary-400">247</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="dashboard_candidates">Namizədlər</div>
+                                </div>
+                                <div class="bg-success-50 dark:bg-success-900/30 rounded-lg p-3 text-center">
+                                    <div class="text-2xl font-bold text-success-600 dark:text-success-400">18</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="dashboard_interviews">Müsahibə</div>
+                                </div>
+                                <div class="bg-amber-50 dark:bg-amber-900/30 rounded-lg p-3 text-center">
+                                    <div class="text-2xl font-bold text-amber-600 dark:text-amber-400">94%</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="dashboard_match">Uyğunluq</div>
+                                </div>
+                            </div>
+
+                            <!-- Kanban Preview -->
+                            <div class="grid grid-cols-4 gap-2 mb-4">
+                                <div class="space-y-2">
+                                    <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-2" data-i18n="kanban_new">Yeni</div>
+                                    <div class="bg-slate-100 dark:bg-slate-700 rounded p-2 text-xs">
+                                        <div class="font-medium text-slate-700 dark:text-slate-300">Aynur M.</div>
+                                        <div class="text-slate-400">Frontend Dev</div>
+                                    </div>
+                                    <div class="bg-slate-100 dark:bg-slate-700 rounded p-2 text-xs">
+                                        <div class="font-medium text-slate-700 dark:text-slate-300">Rəşad K.</div>
+                                        <div class="text-slate-400">Data Analyst</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-2" data-i18n="kanban_screening">Süzme</div>
+                                    <div class="bg-primary-50 dark:bg-primary-900/30 rounded p-2 text-xs border-l-2 border-primary-500">
+                                        <div class="font-medium text-slate-700 dark:text-slate-300">Elvin H.</div>
+                                        <div class="text-primary-500 font-medium">Skor: 89</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-2" data-i18n="kanban_interview">Müsahibə</div>
+                                    <div class="bg-success-50 dark:bg-success-900/30 rounded p-2 text-xs border-l-2 border-success-500">
+                                        <div class="font-medium text-slate-700 dark:text-slate-300">Leyla R.</div>
+                                        <div class="text-success-500 font-medium">Skor: 95</div>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-2" data-i18n="kanban_offer">Təklif</div>
+                                    <div class="bg-emerald-50 dark:bg-emerald-900/30 rounded p-2 text-xs border-l-2 border-emerald-500">
+                                        <div class="font-medium text-slate-700 dark:text-slate-300">Kamran S.</div>
+                                        <div class="text-emerald-500 font-medium">Skor: 98</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Chart Mock -->
+                            <div class="bg-slate-50 dark:bg-slate-700/50 rounded-lg p-3">
+                                <div class="text-xs font-medium text-slate-600 dark:text-slate-400 mb-2" data-i18n="dashboard_chart">Analitik</div>
+                                <div class="flex items-end space-x-2 h-16">
+                                    <div class="flex-1 bg-primary-500 rounded-t h-8"></div>
+                                    <div class="flex-1 bg-primary-400 rounded-t h-12"></div>
+                                    <div class="flex-1 bg-primary-500 rounded-t h-6"></div>
+                                    <div class="flex-1 bg-primary-400 rounded-t h-14"></div>
+                                    <div class="flex-1 bg-primary-500 rounded-t h-10"></div>
+                                    <div class="flex-1 bg-success-500 rounded-t h-16"></div>
+                                    <div class="flex-1 bg-primary-400 rounded-t h-8"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Elements -->
+                    <div class="absolute -bottom-4 -left-4 bg-white dark:bg-slate-800 rounded-xl shadow-lg p-3 border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-success-100 dark:bg-success-900/30 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div class="text-xs">
+                                <div class="font-medium text-slate-700 dark:text-slate-200" data-i18n="float_notification_title">CV analiz edildi</div>
+                                <div class="text-slate-400" data-i18n="float_notification_time">2 saniyə əvvəl</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -top-4 -right-4 bg-white dark:bg-slate-800 rounded-xl shadow-lg p-3 border border-slate-200 dark:border-slate-700">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center">
+                                <svg class="w-4 h-4 text-primary-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.51c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.43z"/>
+                                </svg>
+                            </div>
+                            <div class="text-xs font-medium text-slate-700 dark:text-slate-200">AI Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-28 bg-white dark:bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-primary-500/20 to-success-500/20 rounded-3xl transform rotate-3"></div>
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800" alt="HR Team" class="relative rounded-2xl shadow-xl w-full object-cover">
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <div class="inline-flex items-center px-4 py-2 bg-success-50 dark:bg-success-900/30 rounded-full text-success-600 dark:text-success-400 text-sm font-medium mb-6">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                        <span data-i18n="about_badge">Haqqımızda</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+                        <span data-i18n="about_title_1">HR dünyasının</span>
+                        <br>
+                        <span class="text-primary-500 dark:text-primary-400" data-i18n="about_title_2">ən böyük problemini həll edirik</span>
+                    </h2>
+
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-6" data-i18n="about_description_1">
+                        Hər il şirkətlər minlərlə CV-ni əllə analiz edir, yanlış namizədləri işə götürür və vaxt itirir. SmartHire bu prosesi avtomatlaşdıraraq HR komandalarını strateji işlərə yönəldir.
+                    </p>
+
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8" data-i18n="about_description_2">
+                        Missiyamız: Azərbaycan və region şirkətlərinə dünya səviyyəli işəqəbul texnologiyaları təqdim etmək və HR proseslərini şəffaf, sürətli və ədalətli etmək.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-3">
+                            <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-slate-100" data-i18n="about_value_1_title">Dəqiq Uyğunluq</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="about_value_1_desc">AI 98% dəqiqliklə namizədi seçir</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="w-12 h-12 bg-success-100 dark:bg-success-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-slate-100" data-i18n="about_value_2_title">Vaxt Qənaəti</h4>
+                                <p class="text-sm text-slate-600 dark:text-slate-400" data-i18n="about_value_2_desc">İşəqəbul vaxtını 80% azaldır</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 bg-primary-50 dark:bg-primary-900/30 rounded-full text-primary-600 dark:text-primary-400 text-sm font-medium mb-6">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span data-i18n="features_badge">Xüsusiyyətlər</span>
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" data-i18n="features_title">
+                    İstədiyiniz Bütün HR Alətləri Bir Yerdə
+                </h2>
+
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto" data-i18n="features_subtitle">
+                    Süni intellekt və avtomatlaşdırma ilə işəqəbul prosesinizi optimallaşdırın
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1: AI CV Parser -->
+                <div class="feature-card bg-white dark:bg-slate-800 rounded-2xl p-8 card-hover border border-slate-200 dark:border-slate-700" style="--glow-color: rgba(99, 102, 241, 0.24);">
+                    <div class="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-primary-500/25">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3" data-i18n="feature_1_title">AI CV Parser</h3>
+                    <p class="text-slate-600 dark:text-slate-400" data-i18n="feature_1_desc">
+                        Yüzlərlə PDF və Word formatlı CV-ləri saniyələr içində oxuyub strukturlaşdırır. Bacarıqları, təcrübəni və təhsili avtomatik çıxarır.
+                    </p>
+                </div>
+
+                <!-- Feature 2: Ağıllı Uyğunluq Skoru -->
+                <div class="feature-card bg-white dark:bg-slate-800 rounded-2xl p-8 card-hover border border-slate-200 dark:border-slate-700" style="--glow-color: rgba(16, 185, 129, 0.24);">
+                    <div class="w-14 h-14 bg-gradient-to-br from-success-500 to-success-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-success-500/25">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3" data-i18n="feature_2_title">Ağıllı Uyğunluq Skoru</h3>
+                    <p class="text-slate-600 dark:text-slate-400" data-i18n="feature_2_desc">
+                        Namizədləri vakansiya tələblərinə görə 100 ballıq skala ilə avtomatik xallayır. Ən uyğun namizədləri bir kliklə tapın.
+                    </p>
+                </div>
+
+                <!-- Feature 3: Avtomatlaşdırılmış Kanban -->
+                <div class="feature-card bg-white dark:bg-slate-800 rounded-2xl p-8 card-hover border border-slate-200 dark:border-slate-700" style="--glow-color: rgba(245, 158, 11, 0.24);">
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/25">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3" data-i18n="feature_3_title">Avtomatlaşdırılmış Kanban</h3>
+                    <p class="text-slate-600 dark:text-slate-400" data-i18n="feature_3_desc">
+                        Namizədin mərhələsi dəyişdikdə avtomatik SMS və E-mail bildirişləri göndərir. Heç bir namizəd unudulmur.
+                    </p>
+                </div>
+
+                <!-- Feature 4: Avtomatik Bildirişlər -->
+                <div class="feature-card bg-white dark:bg-slate-800 rounded-2xl p-8 card-hover border border-slate-200 dark:border-slate-700" style="--glow-color: rgba(6, 182, 212, 0.24);">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-500 to-teal-500 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-cyan-500/25">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3" data-i18n="feature_4_title">Avtomatik Bildirişlər</h3>
+                    <p class="text-slate-600 dark:text-slate-400" data-i18n="feature_4_desc">
+                        SMS və Email inteqrasiyası ilə namizədləri vaxtında məlumatlandırın. Müsahibə xatırlatmaları və status yeniləmələri avtomatik.
+                    </p>
+                </div>
+
+                <!-- Feature 5: Analitik Dashboard -->
+                <div class="feature-card bg-white dark:bg-slate-800 rounded-2xl p-8 card-hover border border-slate-200 dark:border-slate-700" style="--glow-color: rgba(139, 92, 246, 0.24);">
+                    <div class="w-14 h-14 bg-gradient-to-br from-violet-500 to-purple-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-violet-500/25">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3" data-i18n="feature_5_title">Analitik Dashboard</h3>
+                    <p class="text-slate-600 dark:text-slate-400" data-i18n="feature_5_desc">
+                        Ətraflı hesabatlar və vizual qrafiklərlə işəqəbul prosesinizi izləyin. KPI-ları real-time ölçün və optimallaşdırın.
+                    </p>
+                </div>
+
+                <!-- Feature 6: Təhlükəsizlik -->
+                <div class="feature-card bg-white dark:bg-slate-800 rounded-2xl p-8 card-hover border border-slate-200 dark:border-slate-700" style="--glow-color: rgba(244, 114, 182, 0.24);">
+                    <div class="w-14 h-14 bg-gradient-to-br from-rose-500 to-pink-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-rose-500/25">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-3" data-i18n="feature_6_title">Təhlükəsizlik</h3>
+                    <p class="text-slate-600 dark:text-slate-400" data-i18n="feature_6_desc">
+                        KVKK və GDPR qaydalarına tam uyğunluq. Məlumatlarınız şifrəli saxlanılır və müntəzəm təhlükəsizlik testləri keçirilir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 lg:py-28 bg-white dark:bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 bg-success-50 dark:bg-success-900/30 rounded-full text-success-600 dark:text-success-400 text-sm font-medium mb-6">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span data-i18n="pricing_badge">Qiymətləndirmə</span>
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6" data-i18n="pricing_title">
+                    Hər Büdcəyə Uyğun Planlar
+                </h2>
+
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8" data-i18n="pricing_subtitle">
+                    Hər ölçüdə şirkət üçün çevik və uyğun tarif planları.
+                </p>
+
+                <!-- Pricing Tab Selector -->
+                <div class="flex items-center justify-center mb-12">
+                    <div class="relative inline-flex bg-indigo-50/80 dark:bg-slate-800 rounded-full p-1 shadow-inner">
+                        <!-- Sliding Background -->
+                        <div id="pricingSliderBg" class="absolute top-1 left-1 h-9 w-[calc(50%-4px)] bg-white dark:bg-slate-700 rounded-full shadow-md transition-all duration-300 ease-out"></div>
+                        <!-- Tab Buttons -->
+                        <button id="monthlyTab" class="relative z-10 px-5 py-2 text-sm font-semibold text-slate-900 dark:text-white transition-colors duration-300" data-i18n="pricing_monthly">Aylıq</button>
+                        <button id="yearlyTab" class="relative z-10 flex items-center px-5 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 transition-colors duration-300">
+                            <span data-i18n="pricing_yearly">İllik</span>
+                            <span class="ml-1.5 px-1.5 py-0.5 bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-400 text-xs font-semibold rounded-full" data-i18n="pricing_save">-20%</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Plan -->
+                <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-700 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="pricing_starter_name">Başlanğıc</h3>
+                        <p class="text-slate-500 dark:text-slate-400 mb-4" data-i18n="pricing_starter_desc">Kiçik komandalar üçün</p>
+                        <div class="flex items-baseline justify-center">
+                            <span class="text-5xl font-bold" data-pricing="starter" data-monthly="99" data-yearly="79">99</span>
+                            <span class="text-slate-500 dark:text-slate-400 ml-2" data-i18n="pricing_currency">₼/ay</span>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_starter_feature_1">3 aktiv vakansiya</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_starter_feature_2">500 CV analizi/ay</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_starter_feature_3">2 HR istifadəçisi</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_starter_feature_4">Email dəstək</span>
+                        </li>
+                    </ul>
+
+                    <button class="w-full py-3 bg-transparent border-2 border-slate-300 dark:border-slate-500 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-xl hover:bg-indigo-600 hover:border-indigo-600 hover:text-white transition-all duration-300 ease-in-out" data-i18n="pricing_cta_start">İndi Başla</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="relative rounded-2xl p-8 text-white transform scale-105 shadow-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl" style="background: linear-gradient(160deg, #4F46E5 0%, #5A67D8 100%); box-shadow: 0 25px 50px rgba(79,70,229,0.22);">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="px-4 py-1.5 bg-success-500 text-white text-sm font-semibold rounded-full shadow-lg" data-i18n="pricing_popular">Ən Populyar</span>
+                    </div>
+
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="pricing_pro_name">Peşəkar</h3>
+                        <p class="text-primary-100 mb-4" data-i18n="pricing_pro_desc">Böyüyən komandalar üçün</p>
+                        <div class="flex items-baseline justify-center">
+                            <span class="text-5xl font-bold" data-pricing="pro" data-monthly="249" data-yearly="199">249</span>
+                            <span class="text-primary-100 ml-2" data-i18n="pricing_currency">₼/ay</span>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-300 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span data-i18n="pricing_pro_feature_1">15 aktiv vakansiya</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-300 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span data-i18n="pricing_pro_feature_2">Limitsiz CV analizi</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-300 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span data-i18n="pricing_pro_feature_3">10 HR istifadəçisi</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-300 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span data-i18n="pricing_pro_feature_4">SMS və Email bildirişləri</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-300 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span data-i18n="pricing_pro_feature_5">Prioritet dəstək</span>
+                        </li>
+                    </ul>
+
+                    <button class="w-full py-3 bg-white text-indigo-600 text-sm font-medium rounded-xl hover:bg-slate-50 hover:shadow-md transition-all duration-300 ease-in-out" data-i18n="pricing_cta_start">İndi Başla</button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-700 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                    <div class="text-center mb-8">
+                        <h3 class="text-xl font-bold mb-2" data-i18n="pricing_enterprise_name">Müəssisə</h3>
+                        <p class="text-slate-500 dark:text-slate-400 mb-4" data-i18n="pricing_enterprise_desc">Böyük korporasiyalar üçün</p>
+                        <div class="flex items-baseline justify-center">
+                            <span class="text-3xl font-bold" data-i18n="pricing_custom">Fərdi</span>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_enterprise_feature_1">Limitsiz vakansiya</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_enterprise_feature_2">Limitsiz hər şey</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_enterprise_feature_3">API inteqrasiyası</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_enterprise_feature_4">xüsüsü hesab müdiri</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-success-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            <span class="text-slate-600 dark:text-slate-400" data-i18n="pricing_enterprise_feature_5">SLA zəmanəti</span>
+                        </li>
+                    </ul>
+
+                    <button class="w-full py-3 bg-transparent border-2 border-slate-300 dark:border-slate-500 text-slate-700 dark:text-slate-300 text-sm font-medium rounded-xl hover:bg-indigo-600 hover:border-indigo-600 hover:text-white transition-all duration-300 ease-in-out" data-i18n="pricing_cta_contact">Bizimlə Əlaqə</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-4 py-2 bg-primary-50 dark:bg-primary-900/30 rounded-full text-primary-600 dark:text-primary-400 text-sm font-medium mb-6">
+                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span data-i18n="faq_badge">Tez-tez Soruşulan Suallar</span>
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6" data-i18n="faq_title">
+                    Suallarınız var? Cavablayaq
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="accordion-item bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 flex items-center justify-between text-left font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                        <span data-i18n="faq_q1">Məlumatlarım təhlükəsiz saxlanılır?</span>
+                        <svg class="accordion-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-600 dark:text-slate-400" data-i18n="faq_a1">Bəli, məlumatlarınızı AWS serverlərində şifrəli şəkildə saxlayırıq. KVKK və GDPR qaydalarına tam uyğunluq təmin edirik. Bütün bağlantılar HTTPS ilə təhlükəsizdir və mütəmadi təhlükəsizlik testləri keçiririk.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="accordion-item bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 flex items-center justify-between text-left font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                        <span data-i18n="faq_q2">Azərbaycan dili tam dəstəklənir?</span>
+                        <svg class="accordion-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-600 dark:text-slate-400" data-i18n="faq_a2">Bəli! Platforma tamamilə Azərbaycan dilindədir. İnterface, CV analizi və bildirişlər azərbaycanca işləyir. Həmçinin ingilis və rus dilləri də dəstəklənir.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="accordion-item bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 flex items-center justify-between text-left font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                        <span data-i18n="faq_q3">Abunəliyi istədiyim vaxta ləğv edə bilərəm?</span>
+                        <svg class="accordion-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-600 dark:text-slate-400" data-i18n="faq_a3">Əlbəttə! Abunəliyi istənilən vaxt ləğv edə bilərsiniz. Heç bir gizli ödəniş və ya ceza yoxdur. Ləğv etdikdə cari ayın sonuna qədər platformaya tam giriş saxlanılır.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="accordion-item bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 flex items-center justify-between text-left font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                        <span data-i18n="faq_q4">CV-lər necə analiz edilir?</span>
+                        <svg class="accordion-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-600 dark:text-slate-400" data-i18n="faq_a4">AI CV-ləri təhlil edərək bacarıqları, təcrübəni, təhsili və digər məlumatları çıxarır. Sonra vakansiya tələbləri ilə uyğunluq skorunu hesablayır. Proses tam avtomatik və saniyələr içində baş verir.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="accordion-item bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                    <button class="accordion-header w-full px-6 py-5 flex items-center justify-between text-left font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors duration-200">
+                        <span data-i18n="faq_q5">Demo versiya var?</span>
+                        <svg class="accordion-icon w-5 h-5 text-slate-400 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-600 dark:text-slate-400" data-i18n="faq_a5">Bəli! 14 günlük pulsuz sınaq versiyası təqdim edirik. Heç bir kredit kartı tələb olunmur. Sınaq dövründə bütün xüsusiyyətlərə tam çıxış əldə edərsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-28 bg-white dark:bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                <!-- Contact Info -->
+                <div>
+                    <div class="inline-flex items-center px-4 py-2 bg-primary-50 dark:bg-primary-900/30 rounded-full text-primary-600 dark:text-primary-400 text-sm font-medium mb-6">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span data-i18n="contact_badge">Əlaqə</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-bold mb-6" data-i18n="contact_title">
+                        Demo sifariş et və ya sual ver
+                    </h2>
+
+                    <p class="text-lg text-slate-600 dark:text-slate-400 mb-8" data-i18n="contact_description">
+                        HR prosesinizi modernləşdirmək üçün ilk addımı atın. Komandamız sizinlə əlaqə saxlayacaq.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-slate-100" data-i18n="contact_email_title">E-mail</h4>
+                                <p class="text-slate-600 dark:text-slate-400">info@smarthire.az</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-success-100 dark:bg-success-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.137a8.018 8.018 0 003.465 3.465l1.137-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-slate-100" data-i18n="contact_phone_title">Telefon</h4>
+                                <p class="text-slate-600 dark:text-slate-400">+994 12 456 78 90</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 dark:text-slate-100" data-i18n="contact_address_title">Ünvan</h4>
+                                <p class="text-slate-600 dark:text-slate-400" data-i18n="contact_address_value">Bakı, Azadlıq pr. 45, AF Business House</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <form id="contactForm" class="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700">
+                        <div class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_name">Ad Soyad</label>
+                                    <input type="text" name="name" class="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="John Doe" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_company">Şirkət Adı</label>
+                                    <input type="text" name="company" class="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="ABC Corp" required>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_email">İş E-maili</label>
+                                <input type="email" name="email" class="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="john@company.com" required>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_phone">Telefon</label>
+                                <input type="tel" name="phone" class="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="+994 50 123 45 67">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_message">Mesajınız</label>
+                                <textarea name="message" rows="4" class="w-full px-4 py-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100 resize-none" placeholder="Demo haqqında məlumat almaq istərdim..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-200 hover:-translate-y-0.5">
+                                <span data-i18n="form_submit">Mesaj Göndər</span>
+                                <svg class="w-5 h-5 inline-block ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 lg:py-16 bg-slate-900 dark:bg-slate-950 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="text-2xl font-bold text-white">SmartHire</span>
+                        <svg class="w-6 h-6 text-primary-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.51c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.43z"/>
+                        </svg>
+                    </div>
+                    <p class="text-slate-400 max-w-md mb-6" data-i18n="footer_description">
+                        AI dəstəkli rekrutinq platforması. HR proseslərinizi avtomatlaşdırın, düzgün namizədləri tapın.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-primary-500 rounded-lg flex items-center justify-center transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.25 2.04 2.12 1.36 4.648 2.147 7.357 2.147 8.853 0 13.671-7.307 13.671-13.671 0-.208-.005-.416-.014-.622.939-.678 1.755-1.526 2.405-2.485z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-primary-500 rounded-lg flex items-center justify-center transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-primary-500 rounded-lg flex items-center justify-center transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-primary-500 rounded-lg flex items-center justify-center transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4" data-i18n="footer_links_title">Faydalı Linklər</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#features" class="text-slate-400 hover:text-white transition-colors duration-200" data-i18n="nav_features">Xüsusiyyətlər</a></li>
+                        <li><a href="#pricing" class="text-slate-400 hover:text-white transition-colors duration-200" data-i18n="nav_pricing">Qiymətləndirmə</a></li>
+                        <li><a href="#about" class="text-slate-400 hover:text-white transition-colors duration-200" data-i18n="nav_about">Haqqımızda</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-white transition-colors duration-200" data-i18n="nav_contact">Əlaqə</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors duration-200" data-i18n="footer_privacy">Məxfilik Siyasəti</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-white transition-colors duration-200" data-i18n="footer_terms">İstifadə Şərtləri</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-semibold mb-4" data-i18n="footer_newsletter_title">Bülleten</h4>
+                    <p class="text-slate-400 mb-4" data-i18n="footer_newsletter_desc">HR trendləri və yeniliklər haqqında məlumat alın.</p>
+                    <form class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" placeholder="E-mail" class="flex-1 px-4 py-2.5 bg-slate-800 border border-slate-700 rounded-lg text-white placeholder-slate-500 input-focus-ring transition-all duration-200">
+                        <button type="submit" class="px-4 py-2.5 bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-lg transition-colors duration-200">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-center">
+                <p class="text-slate-500" data-i18n="footer_copyright">© 2024 SmartHire. Bütün hüquqlar qorunur.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="modal-content w-full max-w-md bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <!-- Modal Header -->
+            <div class="relative px-6 py-5 border-b border-slate-200 dark:border-slate-700">
+                <h3 id="modalTitle" class="text-xl font-bold text-center">Daxil Ol</h3>
+                <button onclick="closeModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6">
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-screen">
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_email">İş E-maili</label>
+                            <input type="email" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="john@company.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_password">Şifrə</label>
+                            <input type="password" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="••••••••">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-primary-500 border-slate-300 dark:border-slate-600 rounded focus:ring-primary-500">
+                                <span class="ml-2 text-sm text-slate-600 dark:text-slate-400" data-i18n="form_remember">Məni xatırla</span>
+                            </label>
+                            <button type="button" onclick="switchAuthScreen('forgot')" class="text-sm text-primary-500 hover:text-primary-600 font-medium" data-i18n="form_forgot">Şifrəni unutmusunuz?</button>
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 transition-all duration-200" data-i18n="form_login_submit">Daxil Ol</button>
+                        <p class="text-center text-slate-600 dark:text-slate-400">
+                            <span data-i18n="form_no_account">Hesabınız yoxdur?</span>
+                            <button type="button" onclick="switchAuthScreen('register')" class="text-primary-500 hover:text-primary-600 font-medium ml-1" data-i18n="form_register_link">Qeydiyyatdan keç</button>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-screen hidden">
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_company">Şirkət Adı</label>
+                            <input type="text" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="ABC Corp">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_name">Ad Soyad</label>
+                            <input type="text" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_email">İş E-maili</label>
+                            <input type="email" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="john@company.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_password">Şifrə</label>
+                            <input type="password" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="••••••••">
+                        </div>
+                        <label class="flex items-start">
+                            <input type="checkbox" class="w-4 h-4 mt-1 text-primary-500 border-slate-300 dark:border-slate-600 rounded focus:ring-primary-500">
+                            <span class="ml-2 text-sm text-slate-600 dark:text-slate-400" data-i18n="form_terms"><a href="#" class="text-primary-500 hover:underline">Xidmət şərtləri</a> ilə razıyam</span>
+                        </label>
+                        <button type="submit" onclick="switchAuthScreen('verify')" class="w-full py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 transition-all duration-200" data-i18n="form_register_submit">Qeydiyyatdan Keç</button>
+                        <p class="text-center text-slate-600 dark:text-slate-400">
+                            <span data-i18n="form_have_account">Hesabınız var?</span>
+                            <button type="button" onclick="switchAuthScreen('login')" class="text-primary-500 hover:text-primary-600 font-medium ml-1" data-i18n="form_login_link">Daxil ol</button>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Forgot Password Form -->
+                <div id="forgotForm" class="auth-screen hidden">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.436-5.436A6 6 0 1121 9z"/>
+                            </svg>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400" data-i18n="form_forgot_desc">E-mail ünvanınızı daxil edin və bərpa linki göndərəcəyik.</p>
+                    </div>
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2" data-i18n="form_email">İş E-maili</label>
+                            <input type="email" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="john@company.com">
+                        </div>
+                        <button type="button" onclick="switchAuthScreen('verify')" class="w-full py-3 bg-primary-500 hover:bg-primary-600 text-white font-semibold rounded-xl shadow-lg shadow-primary-500/25 transition-all duration-200" data-i18n="form_forgot_submit">Bərpa Linki Göndər</button>
+                        <p class="text-center">
+                            <button type="button" onclick="switchAuthScreen('login')" class="text-sm text-primary-500 hover:text-primary-600 font-medium" data-i18n="form_back_login">Giriş səhifəsinə qayıt</button>
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Verify Email Form -->
+                <div id="verifyForm" class="auth-screen hidden">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-success-100 dark:bg-success-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-success-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400" data-i18n="form_verify_desc">Təsdiq kodu e-mailinizə göndərildi. 4 rəqəmli kodu daxil edin.</p>
+                    </div>
+                    <form class="space-y-4">
+                        <div class="flex justify-center space-x-3">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" class="otp-input w-14 h-14 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="0">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" class="otp-input w-14 h-14 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="0">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" class="otp-input w-14 h-14 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="0">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" class="otp-input w-14 h-14 text-center text-2xl font-bold bg-slate-50 dark:bg-slate-900 border-2 border-slate-300 dark:border-slate-600 rounded-xl input-focus-ring transition-all duration-200 text-slate-900 dark:text-slate-100" placeholder="0">
+                        </div>
+                        <button type="button" onclick="closeModal()" class="w-full py-3 bg-success-500 hover:bg-success-600 text-white font-semibold rounded-xl shadow-lg shadow-success-500/25 transition-all duration-200" data-i18n="form_verify_submit">Təsdiqlə</button>
+                        <p class="text-center text-slate-600 dark:text-slate-400">
+                            <span data-i18n="form_verify_no_code">Kod gəlmədi?</span>
+                            <button type="button" class="text-primary-500 hover:text-primary-600 font-medium ml-1" data-i18n="form_verify_resend">Yenidən göndər</button>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/main.js"></script>
+</body>
+</html>
