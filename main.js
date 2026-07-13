@@ -23,7 +23,7 @@ const translations = {
         hero_title_1: 'İşəqəbul prosesinizi',
         hero_title_2: 'Süni İntellektlə',
         hero_title_3: '10 qat sürətləndirin',
-        hero_description: 'SmartHire ilə CV-ləri avtomatik analiz edin, namizədləri intellektli uyğunluq skorları ilə sıralayın və bildirişləri avtomatlaşdırın. HR komandanızın vaxtını 80% qənaət edin.',
+        hero_description: 'SmartHire ilə CV-ləri avtomatik analiz edin, namizədləri intellektli uyğunluq skorları ilə sıralayın və bildirişləri avtomatlaşdırın. HR komandanızın vaxtına 80% qənaət edin.',
         hero_cta_primary: 'Pulsuz Sına',
         hero_cta_secondary: 'Demoya Bax',
         hero_trust: '500+ şirkət etibar edir',
@@ -33,7 +33,7 @@ const translations = {
         dashboard_interviews: 'Müsahibə',
         dashboard_match: 'Uyğunluq',
         kanban_new: 'Yeni',
-        kanban_screening: 'Süzme',
+        kanban_screening: 'Süzmə',
         kanban_interview: 'Müsahibə',
         kanban_offer: 'Təklif',
         dashboard_chart: 'Analitik',
@@ -45,7 +45,7 @@ const translations = {
         about_title_1: 'HR dünyasının',
         about_title_2: 'ən böyük problemini həll edirik',
         about_description_1: 'Hər il şirkətlər minlərlə CV-ni əllə analiz edir, yanlış namizədləri işə götürür və vaxt itirir. SmartHire bu prosesi avtomatlaşdıraraq HR komandalarını strateji işlərə yönəldir.',
-        about_description_2: 'Missiyamız: Azərbayjan və region şirkətlərinə dünya səviyyəli işəqəbul texnologiyaları təqdim etmək və HR proseslərini şəffaf, sürətli və ədalətli etmək.',
+        about_description_2: 'Missiyamız: Azərbaycan və region şirkətlərinə dünya səviyyəli işəqəbul texnologiyaları təqdim etmək və HR proseslərini şəffaf, sürətli və ədalətli etmək.',
         about_value_1_title: 'Dəqiq Uyğunluq',
         about_value_1_desc: 'AI 98% dəqiqliklə namizəd uyğunluğunu təyin edir',
         about_value_2_title: 'Vaxt Qənaəti',
@@ -107,13 +107,13 @@ const translations = {
         faq_q1: 'Məlumatlarım təhlükəsiz saxlanılır?',
         faq_a1: 'Bəli, məlumatlarınızı AWS serverlərində şifrəli şəkildə saxlayırıq. KVKK və GDPR qaydalarına tam uyğunluq təmin edirik. Bütün bağlantılar HTTPS ilə təhlükəsizdir və mütəmadi təhlükəsizlik testləri keçiririk.',
         faq_q2: 'Azərbaycan dili tam dəstəklənir?',
-        faq_a2: 'Bəli! Platforma tamamilə Azərbaycan dilindədir. İnterface, CV analizi və bildirişlər azərbayjanca işləyir. Həmçinin ingilis və rus dilləri də dəstəklənir.',
-        faq_q3: 'Abunəliyi istədiyim vaxta ləğv edə bilərəm?',
-        faq_a3: 'Əlbəttə! Abunəliyi istənilən vaxt ləğv edə bilərsiniz. Heç bir gizli ödəniş və ya ceza yoxdur. Ləğv etdikdə cari ayın sonuna qədər platformaya tam giriş saxlanılır.',
+        faq_a2: 'Bəli! Platforma tamamilə Azərbaycan dilindədir. İnterfeys, CV analizi və bildirişlər azərbaycanca işləyir. Həmçinin ingilis və rus dilləri də dəstəklənir.',
+        faq_q3: 'Abunəliyi istədiyim vaxt ləğv edə bilərəm?',
+        faq_a3: 'Əlbəttə! Abunəliyi istənilən vaxt ləğv edə bilərsiniz. Heç bir gizli ödəniş və ya cəza yoxdur. Ləğv etdikdə cari ayın sonuna qədər platformaya tam giriş saxlanılır.',
         faq_q4: 'CV-lər necə analiz edilir?',
         faq_a4: 'AI CV-ləri təhlil edərək bacarıqları, təcrübəni, təhsili və digər məlumatları çıxarır. Sonra vakansiya tələbləri ilə uyğunluq skorunu hesablayır. Proses tam avtomatik və saniyələr içində baş verir.',
         faq_q5: 'Demo versiya var?',
-        faq_a5: 'Bəli! 14 günlük pulsuz sınaq versiyası təqdim edirik. Heç bir kredit kartı tələb olunmur. Sınaq dövründə bütün xüsusiyyətlərə tam çıxış əldə edərsiniz.',
+        faq_a5: 'Bəli! 14 günlük pulsuz sınaq versiyası təqdim edirik. Heç bir kredit kartı tələb olunmur. Sınaq dövründə bütün xüsusiyyətlərə tam çıxış əldə edirsiniz.',
 
         // Contact Section
         contact_badge: 'Əlaqə',
@@ -310,7 +310,7 @@ const translations = {
         footer_terms: 'Terms of Service',
         footer_newsletter_title: 'Newsletter',
         footer_newsletter_desc: 'Get HR trends and updates.',
-        footer_copyright: 'Â© 2024 SmartHire. All rights reserved.'
+        footer_copyright: '© 2024 SmartHire. All rights reserved.'
     }
 };
 
